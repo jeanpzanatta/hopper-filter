@@ -1,0 +1,4 @@
+name: HopperFilter
+version: '1.0-SNAPSHOT'
+main: com.jean.hopperFilter.HopperFilter
+api-version: '1.21'
