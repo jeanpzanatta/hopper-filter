@@ -1,0 +1,1 @@
+Projeto de plugin para servidores Paper que implementa filtros usando nomes dos funis.
