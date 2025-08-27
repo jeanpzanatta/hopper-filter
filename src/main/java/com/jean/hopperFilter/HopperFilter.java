@@ -9,7 +9,6 @@ import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
-import java.util.logging.Logger;
 
 public final class HopperFilter extends JavaPlugin implements Listener {
 
@@ -19,19 +18,25 @@ public final class HopperFilter extends JavaPlugin implements Listener {
         getLogger().info("⚙\uFE0F  Filtro em funis habilitado!");
     }
 
+    // Pega somente o nome do ítem que vai ser filtrado pelo funil (não todas as tags que vem junto)
     String getItemName(String translationKey) {
         if(translationKey == null) return  null;
         String[] names = translationKey.split("\\.");
-        getLogger().info("Nomes filtrados pelo funil: " + Arrays.toString(names));
         return names[names.length-1];
     }
 
+    /* Essa função recebe o nome do funil e do ítem que está passando por ele e compara:
+    *  - Se o funil chamar "*" sempre permite a passagem do ítem,
+    *  - se o funil começar com *, verifica se o ítem passando termina com o nome do filtro,
+    *  - se o funil terminar com *, verifica se o ítem passando começa com o nome do filtro,
+    *  - aceita multiples filtros separados por vírgula.
+    * */
     boolean filterMatch(String filterString, String fullItemName){
         String itemName = getItemName(fullItemName);
         String[] filter = filterString.split(",");
-        return Arrays.asList(filter).stream().anyMatch((filter_i) -> {
-            if(filter_i.startsWith("*") && filter_i.endsWith("*")){
-                return itemName.contains(filter_i.substring(1, filter_i.length()-1));
+        return Arrays.stream(filter).anyMatch((filter_i) -> {
+            if(filter_i.equals("*")){
+                return true; // Sempre permite e passagem se o funil chamar apenas '*'
             } else if(filter_i.endsWith("*")) {
                 return itemName.startsWith(filter_i.substring(0, filter_i.length()-1));
             } else if(filter_i.startsWith("*")) {
@@ -42,6 +47,7 @@ public final class HopperFilter extends JavaPlugin implements Listener {
         });
     }
 
+    // Quando um ítem tentar ser movido para um funil, chama a verificação dos filtros para cancelar ou não o evento.
     @EventHandler
     void onInventoryMoveItemEvent(InventoryMoveItemEvent event) {
         if (event.getDestination().getType().equals(InventoryType.HOPPER) &&
@@ -51,12 +57,12 @@ public final class HopperFilter extends JavaPlugin implements Listener {
                 String itemName = event.getItem().getType().translationKey();
                 if(!filterMatch(customName, itemName)) {
                     event.setCancelled(true);
-                    getLogger().info("Cancelou o evento de MOVER o item: " + itemName);
                 }
             }
         }
     }
 
+    // Quando um funil tentar pegar um ítem, verifica o filtro e cancela ou não o evento.
     @EventHandler
     void onInventoryPickupItemEvent(InventoryPickupItemEvent event) {
         if(event.getInventory().getHolder() instanceof Container) {
@@ -65,7 +71,6 @@ public final class HopperFilter extends JavaPlugin implements Listener {
                 String itemName = event.getItem().getItemStack().getType().translationKey();
                 if(!filterMatch(customName, itemName)) {
                     event.setCancelled(true);
-                    getLogger().info("Cancelou o evento de PEGAR o item: " + itemName);
                 }
             }
         }
