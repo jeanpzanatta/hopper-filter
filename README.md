@@ -18,31 +18,22 @@ O nome do funil (custom name) define os filtros. O plugin aceita:
 | `*`                      | Aceita **todos os itens**                 | `*`                            |
 | `*texto`                 | Aceita itens cujo nome **termina com** `texto` | `*log` aceita `oak_log`, `birch_log` |
 | `texto*`                 | Aceita itens cujo nome **começa com** `texto` | `honey*` aceita `honey_bottle`       |
+| `*texto*`                | Aceita itens cujo nome **contém** `texto` | `*oak*` aceita `oak_log`, `stripped_oak_wood` |
 | `texto`                  | Aceita **exatamente** o nome do item      | `saddle` aceita apenas `saddle` |
 
 ### 🧩 Filtros múltiplos
 
 Você pode usar **vários filtros separados por vírgula**, por exemplo:
 
-oak*,honey*,saddle
+Funil renomeado para: `*oak*,honey*,saddle`
 
 
 Esse nome de funil aceitaria:
 - `oak_log`
 - `honey_bottle`
+- `stripped_oak_wood`
 - `saddle`
-- e qualquer outro item cujo nome comece com `oak` ou `honey`, ou seja exatamente `saddle`.
-
----
-
-## 🧪 Exemplo prático
-
-1. Usando uma bigorna, renomeio o funil com: `*log,*planks`
-2. Coloque no mundo ou em baixo da linha de funis que deseja filtrar.
-3. Agora ele **só aceitará a entrada de itens cujo nome termine com `log` ou `planks`**, como:
-- `oak_log`
-- `spruce_log`
-- `birch_planks`
+- e qualquer outro item cujo nome contenha `oak`, comece com ou `honey` ou seja exatamente `saddle`.
 
 Qualquer outro item será **bloqueado automaticamente** e **não entrará no funil**.
 
