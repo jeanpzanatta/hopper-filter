@@ -46,7 +46,7 @@ public final class HopperFilter extends JavaPlugin implements Listener {
     void onInventoryMoveItemEvent(InventoryMoveItemEvent event) {
         if (event.getDestination().getType().equals(InventoryType.HOPPER) &&
             event.getDestination().getHolder() instanceof Container) {
-            String customName = String.valueOf(((Container) event.getDestination().getHolder()).customName());
+            String customName = ((Container) event.getDestination().getHolder()).getCustomName();
             if(customName != null) {
                 String itemName = event.getItem().getType().translationKey();
                 if(!filterMatch(customName, itemName)) {
@@ -60,7 +60,7 @@ public final class HopperFilter extends JavaPlugin implements Listener {
     @EventHandler
     void onInventoryPickupItemEvent(InventoryPickupItemEvent event) {
         if(event.getInventory().getHolder() instanceof Container) {
-            String customName = String.valueOf(((Container) event.getInventory().getHolder()).customName());
+            String customName = ((Container) event.getInventory().getHolder()).getCustomName();
             if (customName != null){
                 String itemName = event.getItem().getItemStack().getType().translationKey();
                 if(!filterMatch(customName, itemName)) {
