@@ -29,18 +29,21 @@ public final class HopperFilter extends JavaPlugin implements Listener {
     *  - Se o funil chamar "*" sempre permite a passagem do ítem,
     *  - se o funil começar com *, verifica se o ítem passando termina com o nome do filtro,
     *  - se o funil terminar com *, verifica se o ítem passando começa com o nome do filtro,
+    *  - se o filtro começa e termina com *, verifica se o item passando contem o nome do filtro em qualquer posição,
     *  - aceita multiples filtros separados por vírgula.
     * */
     boolean filterMatch(String filterString, String fullItemName){
-        String itemName = getItemName(fullItemName);
+        String itemName = getItemName(fullItemName).toLowerCase();
         String[] filter = filterString.split(",");
         return Arrays.stream(filter).anyMatch((filter_i) -> {
             if(filter_i.equals("*")){
                 return true; // Sempre permite e passagem se o funil chamar apenas '*'
+            } else if (filter_i.startsWith("*") && filter_i.endsWith("*")) {
+                return itemName.contains(filter_i.substring(1, filter_i.length()-1).toLowerCase());
             } else if(filter_i.endsWith("*")) {
-                return itemName.startsWith(filter_i.substring(0, filter_i.length()-1));
+                return itemName.startsWith(filter_i.substring(0, filter_i.length()-1).toLowerCase());
             } else if(filter_i.startsWith("*")) {
-                return itemName.endsWith(filter_i.substring(1));
+                return itemName.endsWith(filter_i.substring(1).toLowerCase());
             } else {
                 return filter_i.equalsIgnoreCase(itemName);
             }
